@@ -1,20 +1,20 @@
 class RecentCounter {
-           List<Integer> list;
+          Queue<Integer> q;
     public RecentCounter() {
-     list   = new ArrayList<>();
+    q= new LinkedList<>();
 
     }
     
     public int ping(int t) {
-        int count=0;
-        list.add(t);
-      for(int i=0;i<list.size();i++){
-        int start = list.get(i);
-   if(start>=t-3000 && t>=start)count++;
-
+       if(q.isEmpty()){
+        q.add(t);
+        return 1;
       }
+       q.add(t);
+      while(q.isEmpty() || q.peek()<t-3000)q.remove();
+      return q.size();
 
-      return count;
+     
     }
 }
 
