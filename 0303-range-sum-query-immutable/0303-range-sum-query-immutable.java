@@ -1,8 +1,8 @@
 class NumArray {
-    int[] nums;
+   
     int[] sum;
-    public NumArray(int[] arr) {
-        this.nums = arr;
+    public NumArray(int[] nums) {
+      
         int idx=0;
         sum= new int[nums.length+1];
         for(int i=0;i<nums.length;i++ )sum[idx+1]=sum[idx]+nums[idx++];
