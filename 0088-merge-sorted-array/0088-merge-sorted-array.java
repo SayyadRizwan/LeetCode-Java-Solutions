@@ -1,26 +1,25 @@
 class Solution {
+    void swap(int[] nums1,int[] nums2,int i,int j){
+        int temp = nums1[i];
+        nums1[i]=nums2[j];
+        nums2[j]=temp;
+
+    }
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-        int gap = ((m+n)/2) + ((m+n)%2);
-        for(int i = 0;i<n;i++){
-            nums1[i + m] = nums2[i];
-        }
-        while(gap>0){
-            int st = 0;
-            int nxt = gap;
-           
-           while(nxt<m+n){
-            if(nums1[st]>nums1[nxt]){
-                int temp = nums1[st];
-                nums1[st]=nums1[nxt];
-                nums1[nxt]=temp;
+        int ptr1 = m-1;
+        int ptr2=n-1;
+        int updatePtr = m+n-1;
+        while(ptr1>=0 && ptr2>=0){
+            if(nums1[ptr1]>nums2[ptr2]){
+                swap(nums1,nums1,ptr1--,updatePtr--);
             }
-            
-            nxt++;
-            st++;
-           }
-             if(gap==1)break;
-           gap = (gap/2)+(gap%2);
-          
+            else  swap(nums2,nums1,ptr2--,updatePtr--);
         }
+        while(ptr1>=0)swap(nums1,nums1,ptr1--,updatePtr--);
+        while(ptr2>=0)swap(nums1,nums2,ptr2--,updatePtr--);
+        
+
+        
+      
     }
 }
