@@ -9,54 +9,60 @@
  * }
  */
 class Solution {
-
-    ListNode MergeSort(ListNode head) {
-        if (head == null || head.next == null) return head;
-        ListNode mid = getMidNode(head);
-        ListNode right = mid.next;
-        mid.next = null;
-        ListNode Left = MergeSort(head);
-        ListNode Right = MergeSort(right);
-        return Merge(Left, Right);
+    ListNode merge(ListNode l1,ListNode l2){
+        ListNode rootHead = new ListNode(-2);
+        ListNode root = rootHead;
+        ListNode ptr1 = l1;
+        ListNode ptr2 = l2;
+        while(ptr1!=null && ptr2!=null){
+            if(ptr1.val<=ptr2.val){
+                root.next=ptr1;
+                root=root.next;
+                ptr1 = ptr1.next;
+            }
+            else{
+             root.next=ptr2;
+                root=root.next;
+                ptr2 = ptr2.next;
+            }
+        }
+        while(ptr1!=null){
+             root.next=ptr1;
+                root=root.next;
+                ptr1 = ptr1.next;
+        }
+        while(ptr2!=null){
+        root.next=ptr2;
+                root=root.next;
+                ptr2 = ptr2.next;
+        }
+        return rootHead.next;
     }
+   ListNode findMiddle(ListNode head) {
+    ListNode slow = head;
+    ListNode fast = head;
+    ListNode prev = null;
 
-    private ListNode getMidNode(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast.next != null && fast.next.next != null) {
+    while (fast != null && fast.next != null) {
+        prev = slow;
         slow = slow.next;
         fast = fast.next.next;
     }
+
+    prev.next = null;
     return slow;
 }
-    ListNode Merge(ListNode left, ListNode right) {
-        ListNode tempHead = new ListNode(0);
-        ListNode temp = tempHead;
-        while (left != null && right != null) {
-            if (left.val <= right.val) {
-                temp.next = left;
-                left = left.next;
-            } else {
-                temp.next = right;
-                right = right.next;
-            }
-            temp = temp.next;
-        }
+    ListNode divide(ListNode head){
+      
+        if(head==null||head.next==null)return head;
+        ListNode middle = findMiddle(head);
+        ListNode left = divide(head);
+        ListNode right = divide(middle);
+        return merge(left,right);
 
-        while (left != null) {
-            temp.next = left;
-            left = left.next;
-            temp = temp.next;
-        }
-        while (right != null) {
-            temp.next = right;
-            right = right.next;
-            temp = temp.next;
-        }
-
-        return tempHead.next;
     }
 
     public ListNode sortList(ListNode head) {
-        return MergeSort(head);
+        return divide(head);
     }
 }
